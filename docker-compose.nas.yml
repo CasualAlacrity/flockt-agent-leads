@@ -1,0 +1,17 @@
+services:
+  flockt-agent:
+    image: feenstra32/flockt-agent:latest
+    container_name: flockt-agent
+    restart: unless-stopped
+    environment:
+      - DB_PATH=/app/data/flockt_leads.db
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - EMAIL_FROM=${EMAIL_FROM}
+      - EMAIL_TO=${EMAIL_TO}
+    volumes:
+      - /volume2/docker/flockt-agent/data:/app/data
+      - /volume2/docker/flockt-agent/logs:/app/logs

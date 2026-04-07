@@ -1,0 +1,12 @@
+services:
+  flockt-agent:
+    build: .
+    container_name: flockt-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DB_PATH=/app/data/flockt_leads.db
+    volumes:
+      - ./data:/app/data      # persistent database
+      - ./logs:/app/logs      # persistent logs

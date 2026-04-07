@@ -1,0 +1,1 @@
+0 6 * * * python /app/flockt_leads_agent.py >> /app/logs/agent.log 2>&1
